@@ -1,17 +1,51 @@
 ID,Channel,Type,Multiplier,Minimum,Maximum,Unit,Hint
-0x00,MAX_CURRENT_CH1,uint16_t,0.01,0,3000,A,The maximum current of channel 1
-0x01,MAX_CURRENT_CH2,uint16_t,0.01,0,3000,A,The maximum current of channel 2
-0x02,MAX_CURRENT_CH3,uint16_t,0.01,0,3000,A,The maximum current of channel 3
-0x03,MAX_CURRENT_CH4,uint16_t,0.01,0,3000,A,The maximum current of channel 4
-0x04,MAX_CURRENT_CH5,uint16_t,0.01,0,3000,A,The maximum current of channel 5
-0x05,MAX_CURRENT_CH6,uint16_t,0.01,0,3000,A,The maximum current of channel 6
-0x06,DUTY_CYCLE_CH7,uint16_t,20/13107,0,65536,%,The maximum current of channel 7
-0x07,DUTY_CYCLE_CH8,uint16_t,20/13107,0,65536,%,The maximum current of channel 8
-0x08,TIME_DELAY_MS_CH1,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 1 turning on"
-0x09,TIME_DELAY_MS_CH2,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 2 turning on"
-0x10,TIME_DELAY_MS_CH3,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 3 turning on"
-0x11,TIME_DELAY_MS_CH4,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 4 turning on"
-0x12,TIME_DELAY_MS_CH5,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 5 turning on"
-0x13,TIME_DELAY_MS_CH6,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 6 turning on"
-0x14,TIME_DELAY_MS_CH7,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 7 turning on"
-0x15,TIME_DELAY_MS_CH8,int16_t,1,-1,32767,Milliseconds,"The time delay, in milliseconds, between the pdb booting and channel 8 turning on"
+0x00,CH1_LIMIT,uint16_t,1,0,1023,,"Current limit of channel 1 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO"
+0x01,CH2_LIMIT,uint16_t,1,0,1023,,"Current limit of channel 2 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO"
+0x02,CH3_LIMIT,uint16_t,1,0,1023,,"Current limit of channel 3 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO"
+0x03,CH4_LIMIT,uint16_t,1,0,1023,,"Current limit of channel 4 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO"
+0x04,CH5_LIMIT,uint16_t,1,0,1023,,"Current limit of channel 5 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO"
+0x05,CH6_LIMIT,uint16_t,1,0,1023,,"Current limit of channel 6 (shutdown circuit) as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO"
+0x10,CH1_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 1 turns on. 65535 = startup never turns it on. Default TODO
+0x11,CH2_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 2 turns on. 65535 = startup never turns it on. Default TODO
+0x12,CH3_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 3 turns on. 65535 = startup never turns it on. Default TODO
+0x13,CH4_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 4 turns on. 65535 = startup never turns it on. Default TODO
+0x14,CH5_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 5 turns on. 65535 = startup never turns it on. Default TODO
+0x15,CH6_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 6 (shutdown circuit) turns on. 65535 = startup never turns it on. Default TODO
+0x16,CH7_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 7 (fans) turns on. 65535 = startup never turns it on. Default TODO
+0x17,CH8_DELAY,uint16_t,1,0,65535,Milliseconds,Time after startup begins before channel 8 (pump) turns on. 65535 = startup never turns it on. Default TODO
+0x20,CH1_CTRL,uint8_t,1,0,1,,"1 = channel 1 can be switched on and off, 0 = it can't. Default 1"
+0x21,CH2_CTRL,uint8_t,1,0,1,,"1 = channel 2 can be switched on and off, 0 = it can't. Default 1"
+0x22,CH3_CTRL,uint8_t,1,0,1,,"1 = channel 3 can be switched on and off, 0 = it can't. Default 1"
+0x23,CH4_CTRL,uint8_t,1,0,1,,"1 = channel 4 can be switched on and off, 0 = it can't. Default 1"
+0x24,CH5_CTRL,uint8_t,1,0,1,,"1 = channel 5 can be switched on and off, 0 = it can't. Default 1"
+0x25,CH6_CTRL,uint8_t,1,0,1,,"1 = channel 6 (shutdown circuit) can be switched on and off, 0 = it can't. Default 1"
+0x26,CH7_CTRL,uint8_t,1,0,1,,"1 = channel 7 (fans) can be switched on and off, 0 = it can't. Default 1"
+0x27,CH8_CTRL,uint8_t,1,0,1,,"1 = channel 8 (pump) can be switched on and off, 0 = it can't. Default 1"
+0x28,CHARGE_CTRL,uint8_t,1,0,1,,"1 = the LV charge path can be switched on and off, 0 = it can't. Default 0"
+0x30,CH1_LOGGED,uint8_t,1,0,1,,"1 = channel 1 is logged, 0 = it isn't. Default 1"
+0x31,CH2_LOGGED,uint8_t,1,0,1,,"1 = channel 2 is logged, 0 = it isn't. Default 1"
+0x32,CH3_LOGGED,uint8_t,1,0,1,,"1 = channel 3 is logged, 0 = it isn't. Default 1"
+0x33,CH4_LOGGED,uint8_t,1,0,1,,"1 = channel 4 is logged, 0 = it isn't. Default 1"
+0x34,CH5_LOGGED,uint8_t,1,0,1,,"1 = channel 5 is logged, 0 = it isn't. Default 1"
+0x35,CH6_LOGGED,uint8_t,1,0,1,,"1 = channel 6 (shutdown circuit) is logged, 0 = it isn't. Default 1"
+0x36,CH7_LOGGED,uint8_t,1,0,1,,"1 = channel 7 (fans) is logged, 0 = it isn't. Default 1"
+0x37,CH8_LOGGED,uint8_t,1,0,1,,"1 = channel 8 (pump) is logged, 0 = it isn't. Default 1"
+0x38,CHARGE_LOGGED,uint8_t,1,0,1,,"1 = the LV charge path is logged, 0 = it isn't. Default 0"
+0x40,CH1_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 1, 0 = it doesn't. Default TODO"
+0x41,CH2_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 2, 0 = it doesn't. Default TODO"
+0x42,CH3_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 3, 0 = it doesn't. Default TODO"
+0x43,CH4_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 4, 0 = it doesn't. Default TODO"
+0x44,CH5_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 5, 0 = it doesn't. Default TODO"
+0x45,CH6_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 6 (shutdown circuit), 0 = it doesn't. Default TODO"
+0x46,CH7_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 7 (fans), 0 = it doesn't. Default TODO"
+0x47,CH8_LAMP_CHECK,uint8_t,1,0,1,,"1 = the lamp check turns on for 3 s when startup turns on channel 8 (pump), 0 = it doesn't. Default TODO"
+0x50,LV_THRESH_HIGH,uint16_t,11/2730,0,4095,V,Top of the LV charge window: charging stops if the charge voltage goes above this. Default 3623 (14.6 V)
+0x51,LV_THRESH_LOW,uint16_t,11/2730,0,4095,V,Bottom of the LV charge window: charging stops if the charge voltage drops below this. Default 3474 (14.0 V)
+0x60,FAN_PWM,uint16_t,1,0,100,%,Fan PWM duty cycle. Default TODO
+0x61,PUMP_PWM,uint16_t,1,0,100,%,"Pump PWM duty cycle. 13-85% runs the pump from min to max speed, other bands stop it or run emergency mode. Default TODO"
+0x62,FAN_FREQ_PWM,uint16_t,1,1,65535,Hz,Fan PWM frequency. Default TODO
+0x70,ADC_SAMPLE_US,uint32_t,1,0,4294967295,Microseconds,ADC sample period. Default 100
+0x71,ADC_OVERSAMPLE,uint16_t,1,0,65535,,ADC oversampling ratio. Default 16
+0x72,ADC_PRESCALER,uint8_t,1,0,255,,ADC clock divider. Default 4
+0x80,12V_LIMIT,uint16_t,1,0,1023,,"Current limit of the 12V rail (CH0) as a DAC53608 code: 0 = highest limit, 1023 = lowest. Default TODO"
+0x81,5V_LIMIT,uint16_t,1,0,1023,,"Current limit of the 5V rail (CH0) as a DAC53608 code: 0 = highest limit, 1023 = lowest. Default TODO"

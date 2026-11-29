@@ -6,155 +6,461 @@
 
 #include <stdint.h>
 
-#define VERSION_NUMBER 3
+#define VERSION_NUMBER 4
 
-/* Definitions for MAX_CURRENT_CH1 [0x00], The maximum current of channel 1 */
-#define PARAMPIPE_MAX_CURRENT_CH1_ID       0x00
-#define PARAMPIPE_MAX_CURRENT_CH1_MINVALUE 0
-#define PARAMPIPE_MAX_CURRENT_CH1_MAXVALUE 3000
-uint16_t* ParamPipe_MAX_CURRENT_CH1 = 0;
-
-
-/* Definitions for MAX_CURRENT_CH2 [0x01], The maximum current of channel 2 */
-#define PARAMPIPE_MAX_CURRENT_CH2_ID       0x01
-#define PARAMPIPE_MAX_CURRENT_CH2_MINVALUE 0
-#define PARAMPIPE_MAX_CURRENT_CH2_MAXVALUE 3000
-uint16_t* ParamPipe_MAX_CURRENT_CH2 = 0;
+/* Definitions for CH1_LIMIT [0x00], Current limit of channel 1 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO */
+#define PARAMPIPE_CH1_LIMIT_ID       0x00
+#define PARAMPIPE_CH1_LIMIT_MINVALUE 0
+#define PARAMPIPE_CH1_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_CH1_LIMIT = 0;
 
 
-/* Definitions for MAX_CURRENT_CH3 [0x02], The maximum current of channel 3 */
-#define PARAMPIPE_MAX_CURRENT_CH3_ID       0x02
-#define PARAMPIPE_MAX_CURRENT_CH3_MINVALUE 0
-#define PARAMPIPE_MAX_CURRENT_CH3_MAXVALUE 3000
-uint16_t* ParamPipe_MAX_CURRENT_CH3 = 0;
+/* Definitions for CH2_LIMIT [0x01], Current limit of channel 2 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO */
+#define PARAMPIPE_CH2_LIMIT_ID       0x01
+#define PARAMPIPE_CH2_LIMIT_MINVALUE 0
+#define PARAMPIPE_CH2_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_CH2_LIMIT = 0;
 
 
-/* Definitions for MAX_CURRENT_CH4 [0x03], The maximum current of channel 4 */
-#define PARAMPIPE_MAX_CURRENT_CH4_ID       0x03
-#define PARAMPIPE_MAX_CURRENT_CH4_MINVALUE 0
-#define PARAMPIPE_MAX_CURRENT_CH4_MAXVALUE 3000
-uint16_t* ParamPipe_MAX_CURRENT_CH4 = 0;
+/* Definitions for CH3_LIMIT [0x02], Current limit of channel 3 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO */
+#define PARAMPIPE_CH3_LIMIT_ID       0x02
+#define PARAMPIPE_CH3_LIMIT_MINVALUE 0
+#define PARAMPIPE_CH3_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_CH3_LIMIT = 0;
 
 
-/* Definitions for MAX_CURRENT_CH5 [0x04], The maximum current of channel 5 */
-#define PARAMPIPE_MAX_CURRENT_CH5_ID       0x04
-#define PARAMPIPE_MAX_CURRENT_CH5_MINVALUE 0
-#define PARAMPIPE_MAX_CURRENT_CH5_MAXVALUE 3000
-uint16_t* ParamPipe_MAX_CURRENT_CH5 = 0;
+/* Definitions for CH4_LIMIT [0x03], Current limit of channel 4 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO */
+#define PARAMPIPE_CH4_LIMIT_ID       0x03
+#define PARAMPIPE_CH4_LIMIT_MINVALUE 0
+#define PARAMPIPE_CH4_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_CH4_LIMIT = 0;
 
 
-/* Definitions for MAX_CURRENT_CH6 [0x05], The maximum current of channel 6 */
-#define PARAMPIPE_MAX_CURRENT_CH6_ID       0x05
-#define PARAMPIPE_MAX_CURRENT_CH6_MINVALUE 0
-#define PARAMPIPE_MAX_CURRENT_CH6_MAXVALUE 3000
-uint16_t* ParamPipe_MAX_CURRENT_CH6 = 0;
+/* Definitions for CH5_LIMIT [0x04], Current limit of channel 5 as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO */
+#define PARAMPIPE_CH5_LIMIT_ID       0x04
+#define PARAMPIPE_CH5_LIMIT_MINVALUE 0
+#define PARAMPIPE_CH5_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_CH5_LIMIT = 0;
 
 
-/* Definitions for DUTY_CYCLE_CH7 [0x06], The maximum current of channel 7 */
-#define PARAMPIPE_DUTY_CYCLE_CH7_ID       0x06
-#define PARAMPIPE_DUTY_CYCLE_CH7_MINVALUE 0
-#define PARAMPIPE_DUTY_CYCLE_CH7_MAXVALUE 65536
-uint16_t* ParamPipe_DUTY_CYCLE_CH7 = 0;
+/* Definitions for CH6_LIMIT [0x05], Current limit of channel 6 (shutdown circuit) as a DAC53608 code: 0 = highest (~2.8 A), 1023 = lowest (~64 mA). Default TODO */
+#define PARAMPIPE_CH6_LIMIT_ID       0x05
+#define PARAMPIPE_CH6_LIMIT_MINVALUE 0
+#define PARAMPIPE_CH6_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_CH6_LIMIT = 0;
 
 
-/* Definitions for DUTY_CYCLE_CH8 [0x07], The maximum current of channel 8 */
-#define PARAMPIPE_DUTY_CYCLE_CH8_ID       0x07
-#define PARAMPIPE_DUTY_CYCLE_CH8_MINVALUE 0
-#define PARAMPIPE_DUTY_CYCLE_CH8_MAXVALUE 65536
-uint16_t* ParamPipe_DUTY_CYCLE_CH8 = 0;
+/* Definitions for CH1_DELAY [0x10], Time after startup begins before channel 1 turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH1_DELAY_ID       0x10
+#define PARAMPIPE_CH1_DELAY_MINVALUE 0
+#define PARAMPIPE_CH1_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH1_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH1 [0x08], The time delay, in milliseconds, between the pdb booting and channel 1 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH1_ID       0x08
-#define PARAMPIPE_TIME_DELAY_MS_CH1_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH1_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH1 = 0;
+/* Definitions for CH2_DELAY [0x11], Time after startup begins before channel 2 turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH2_DELAY_ID       0x11
+#define PARAMPIPE_CH2_DELAY_MINVALUE 0
+#define PARAMPIPE_CH2_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH2_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH2 [0x09], The time delay, in milliseconds, between the pdb booting and channel 2 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH2_ID       0x09
-#define PARAMPIPE_TIME_DELAY_MS_CH2_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH2_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH2 = 0;
+/* Definitions for CH3_DELAY [0x12], Time after startup begins before channel 3 turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH3_DELAY_ID       0x12
+#define PARAMPIPE_CH3_DELAY_MINVALUE 0
+#define PARAMPIPE_CH3_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH3_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH3 [0x10], The time delay, in milliseconds, between the pdb booting and channel 3 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH3_ID       0x10
-#define PARAMPIPE_TIME_DELAY_MS_CH3_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH3_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH3 = 0;
+/* Definitions for CH4_DELAY [0x13], Time after startup begins before channel 4 turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH4_DELAY_ID       0x13
+#define PARAMPIPE_CH4_DELAY_MINVALUE 0
+#define PARAMPIPE_CH4_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH4_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH4 [0x11], The time delay, in milliseconds, between the pdb booting and channel 4 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH4_ID       0x11
-#define PARAMPIPE_TIME_DELAY_MS_CH4_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH4_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH4 = 0;
+/* Definitions for CH5_DELAY [0x14], Time after startup begins before channel 5 turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH5_DELAY_ID       0x14
+#define PARAMPIPE_CH5_DELAY_MINVALUE 0
+#define PARAMPIPE_CH5_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH5_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH5 [0x12], The time delay, in milliseconds, between the pdb booting and channel 5 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH5_ID       0x12
-#define PARAMPIPE_TIME_DELAY_MS_CH5_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH5_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH5 = 0;
+/* Definitions for CH6_DELAY [0x15], Time after startup begins before channel 6 (shutdown circuit) turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH6_DELAY_ID       0x15
+#define PARAMPIPE_CH6_DELAY_MINVALUE 0
+#define PARAMPIPE_CH6_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH6_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH6 [0x13], The time delay, in milliseconds, between the pdb booting and channel 6 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH6_ID       0x13
-#define PARAMPIPE_TIME_DELAY_MS_CH6_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH6_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH6 = 0;
+/* Definitions for CH7_DELAY [0x16], Time after startup begins before channel 7 (fans) turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH7_DELAY_ID       0x16
+#define PARAMPIPE_CH7_DELAY_MINVALUE 0
+#define PARAMPIPE_CH7_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH7_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH7 [0x14], The time delay, in milliseconds, between the pdb booting and channel 7 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH7_ID       0x14
-#define PARAMPIPE_TIME_DELAY_MS_CH7_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH7_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH7 = 0;
+/* Definitions for CH8_DELAY [0x17], Time after startup begins before channel 8 (pump) turns on. 65535 = startup never turns it on. Default TODO */
+#define PARAMPIPE_CH8_DELAY_ID       0x17
+#define PARAMPIPE_CH8_DELAY_MINVALUE 0
+#define PARAMPIPE_CH8_DELAY_MAXVALUE 65535
+uint16_t* ParamPipe_CH8_DELAY = 0;
 
 
-/* Definitions for TIME_DELAY_MS_CH8 [0x15], The time delay, in milliseconds, between the pdb booting and channel 8 turning on */
-#define PARAMPIPE_TIME_DELAY_MS_CH8_ID       0x15
-#define PARAMPIPE_TIME_DELAY_MS_CH8_MINVALUE -1
-#define PARAMPIPE_TIME_DELAY_MS_CH8_MAXVALUE 32767
-int16_t* ParamPipe_TIME_DELAY_MS_CH8 = 0;
+/* Definitions for CH1_CTRL [0x20], 1 = channel 1 can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH1_CTRL_ID       0x20
+#define PARAMPIPE_CH1_CTRL_MINVALUE 0
+#define PARAMPIPE_CH1_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH1_CTRL = 0;
+
+
+/* Definitions for CH2_CTRL [0x21], 1 = channel 2 can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH2_CTRL_ID       0x21
+#define PARAMPIPE_CH2_CTRL_MINVALUE 0
+#define PARAMPIPE_CH2_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH2_CTRL = 0;
+
+
+/* Definitions for CH3_CTRL [0x22], 1 = channel 3 can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH3_CTRL_ID       0x22
+#define PARAMPIPE_CH3_CTRL_MINVALUE 0
+#define PARAMPIPE_CH3_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH3_CTRL = 0;
+
+
+/* Definitions for CH4_CTRL [0x23], 1 = channel 4 can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH4_CTRL_ID       0x23
+#define PARAMPIPE_CH4_CTRL_MINVALUE 0
+#define PARAMPIPE_CH4_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH4_CTRL = 0;
+
+
+/* Definitions for CH5_CTRL [0x24], 1 = channel 5 can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH5_CTRL_ID       0x24
+#define PARAMPIPE_CH5_CTRL_MINVALUE 0
+#define PARAMPIPE_CH5_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH5_CTRL = 0;
+
+
+/* Definitions for CH6_CTRL [0x25], 1 = channel 6 (shutdown circuit) can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH6_CTRL_ID       0x25
+#define PARAMPIPE_CH6_CTRL_MINVALUE 0
+#define PARAMPIPE_CH6_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH6_CTRL = 0;
+
+
+/* Definitions for CH7_CTRL [0x26], 1 = channel 7 (fans) can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH7_CTRL_ID       0x26
+#define PARAMPIPE_CH7_CTRL_MINVALUE 0
+#define PARAMPIPE_CH7_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH7_CTRL = 0;
+
+
+/* Definitions for CH8_CTRL [0x27], 1 = channel 8 (pump) can be switched on and off, 0 = it can't. Default 1 */
+#define PARAMPIPE_CH8_CTRL_ID       0x27
+#define PARAMPIPE_CH8_CTRL_MINVALUE 0
+#define PARAMPIPE_CH8_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CH8_CTRL = 0;
+
+
+/* Definitions for CHARGE_CTRL [0x28], 1 = the LV charge path can be switched on and off, 0 = it can't. Default 0 */
+#define PARAMPIPE_CHARGE_CTRL_ID       0x28
+#define PARAMPIPE_CHARGE_CTRL_MINVALUE 0
+#define PARAMPIPE_CHARGE_CTRL_MAXVALUE 1
+uint8_t* ParamPipe_CHARGE_CTRL = 0;
+
+
+/* Definitions for CH1_LOGGED [0x30], 1 = channel 1 is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH1_LOGGED_ID       0x30
+#define PARAMPIPE_CH1_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH1_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH1_LOGGED = 0;
+
+
+/* Definitions for CH2_LOGGED [0x31], 1 = channel 2 is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH2_LOGGED_ID       0x31
+#define PARAMPIPE_CH2_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH2_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH2_LOGGED = 0;
+
+
+/* Definitions for CH3_LOGGED [0x32], 1 = channel 3 is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH3_LOGGED_ID       0x32
+#define PARAMPIPE_CH3_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH3_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH3_LOGGED = 0;
+
+
+/* Definitions for CH4_LOGGED [0x33], 1 = channel 4 is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH4_LOGGED_ID       0x33
+#define PARAMPIPE_CH4_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH4_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH4_LOGGED = 0;
+
+
+/* Definitions for CH5_LOGGED [0x34], 1 = channel 5 is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH5_LOGGED_ID       0x34
+#define PARAMPIPE_CH5_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH5_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH5_LOGGED = 0;
+
+
+/* Definitions for CH6_LOGGED [0x35], 1 = channel 6 (shutdown circuit) is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH6_LOGGED_ID       0x35
+#define PARAMPIPE_CH6_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH6_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH6_LOGGED = 0;
+
+
+/* Definitions for CH7_LOGGED [0x36], 1 = channel 7 (fans) is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH7_LOGGED_ID       0x36
+#define PARAMPIPE_CH7_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH7_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH7_LOGGED = 0;
+
+
+/* Definitions for CH8_LOGGED [0x37], 1 = channel 8 (pump) is logged, 0 = it isn't. Default 1 */
+#define PARAMPIPE_CH8_LOGGED_ID       0x37
+#define PARAMPIPE_CH8_LOGGED_MINVALUE 0
+#define PARAMPIPE_CH8_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CH8_LOGGED = 0;
+
+
+/* Definitions for CHARGE_LOGGED [0x38], 1 = the LV charge path is logged, 0 = it isn't. Default 0 */
+#define PARAMPIPE_CHARGE_LOGGED_ID       0x38
+#define PARAMPIPE_CHARGE_LOGGED_MINVALUE 0
+#define PARAMPIPE_CHARGE_LOGGED_MAXVALUE 1
+uint8_t* ParamPipe_CHARGE_LOGGED = 0;
+
+
+/* Definitions for CH1_LAMP_CHECK [0x40], 1 = the lamp check turns on for 3 s when startup turns on channel 1, 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH1_LAMP_CHECK_ID       0x40
+#define PARAMPIPE_CH1_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH1_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH1_LAMP_CHECK = 0;
+
+
+/* Definitions for CH2_LAMP_CHECK [0x41], 1 = the lamp check turns on for 3 s when startup turns on channel 2, 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH2_LAMP_CHECK_ID       0x41
+#define PARAMPIPE_CH2_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH2_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH2_LAMP_CHECK = 0;
+
+
+/* Definitions for CH3_LAMP_CHECK [0x42], 1 = the lamp check turns on for 3 s when startup turns on channel 3, 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH3_LAMP_CHECK_ID       0x42
+#define PARAMPIPE_CH3_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH3_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH3_LAMP_CHECK = 0;
+
+
+/* Definitions for CH4_LAMP_CHECK [0x43], 1 = the lamp check turns on for 3 s when startup turns on channel 4, 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH4_LAMP_CHECK_ID       0x43
+#define PARAMPIPE_CH4_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH4_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH4_LAMP_CHECK = 0;
+
+
+/* Definitions for CH5_LAMP_CHECK [0x44], 1 = the lamp check turns on for 3 s when startup turns on channel 5, 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH5_LAMP_CHECK_ID       0x44
+#define PARAMPIPE_CH5_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH5_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH5_LAMP_CHECK = 0;
+
+
+/* Definitions for CH6_LAMP_CHECK [0x45], 1 = the lamp check turns on for 3 s when startup turns on channel 6 (shutdown circuit), 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH6_LAMP_CHECK_ID       0x45
+#define PARAMPIPE_CH6_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH6_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH6_LAMP_CHECK = 0;
+
+
+/* Definitions for CH7_LAMP_CHECK [0x46], 1 = the lamp check turns on for 3 s when startup turns on channel 7 (fans), 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH7_LAMP_CHECK_ID       0x46
+#define PARAMPIPE_CH7_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH7_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH7_LAMP_CHECK = 0;
+
+
+/* Definitions for CH8_LAMP_CHECK [0x47], 1 = the lamp check turns on for 3 s when startup turns on channel 8 (pump), 0 = it doesn't. Default TODO */
+#define PARAMPIPE_CH8_LAMP_CHECK_ID       0x47
+#define PARAMPIPE_CH8_LAMP_CHECK_MINVALUE 0
+#define PARAMPIPE_CH8_LAMP_CHECK_MAXVALUE 1
+uint8_t* ParamPipe_CH8_LAMP_CHECK = 0;
+
+
+/* Definitions for LV_THRESH_HIGH [0x50], Top of the LV charge window: charging stops if the charge voltage goes above this. Default 3623 (14.6 V) */
+#define PARAMPIPE_LV_THRESH_HIGH_ID       0x50
+#define PARAMPIPE_LV_THRESH_HIGH_MINVALUE 0
+#define PARAMPIPE_LV_THRESH_HIGH_MAXVALUE 4095
+uint16_t* ParamPipe_LV_THRESH_HIGH = 0;
+
+
+/* Definitions for LV_THRESH_LOW [0x51], Bottom of the LV charge window: charging stops if the charge voltage drops below this. Default 3474 (14.0 V) */
+#define PARAMPIPE_LV_THRESH_LOW_ID       0x51
+#define PARAMPIPE_LV_THRESH_LOW_MINVALUE 0
+#define PARAMPIPE_LV_THRESH_LOW_MAXVALUE 4095
+uint16_t* ParamPipe_LV_THRESH_LOW = 0;
+
+
+/* Definitions for FAN_PWM [0x60], Fan PWM duty cycle. Default TODO */
+#define PARAMPIPE_FAN_PWM_ID       0x60
+#define PARAMPIPE_FAN_PWM_MINVALUE 0
+#define PARAMPIPE_FAN_PWM_MAXVALUE 100
+uint16_t* ParamPipe_FAN_PWM = 0;
+
+
+/* Definitions for PUMP_PWM [0x61], Pump PWM duty cycle. 13-85% runs the pump from min to max speed, other bands stop it or run emergency mode. Default TODO */
+#define PARAMPIPE_PUMP_PWM_ID       0x61
+#define PARAMPIPE_PUMP_PWM_MINVALUE 0
+#define PARAMPIPE_PUMP_PWM_MAXVALUE 100
+uint16_t* ParamPipe_PUMP_PWM = 0;
+
+
+/* Definitions for FAN_FREQ_PWM [0x62], Fan PWM frequency. Default TODO */
+#define PARAMPIPE_FAN_FREQ_PWM_ID       0x62
+#define PARAMPIPE_FAN_FREQ_PWM_MINVALUE 1
+#define PARAMPIPE_FAN_FREQ_PWM_MAXVALUE 65535
+uint16_t* ParamPipe_FAN_FREQ_PWM = 0;
+
+
+/* Definitions for ADC_SAMPLE_US [0x70], ADC sample period. Default 100 */
+#define PARAMPIPE_ADC_SAMPLE_US_ID       0x70
+#define PARAMPIPE_ADC_SAMPLE_US_MINVALUE 0
+#define PARAMPIPE_ADC_SAMPLE_US_MAXVALUE 4294967295
+uint32_t* ParamPipe_ADC_SAMPLE_US = 0;
+
+
+/* Definitions for ADC_OVERSAMPLE [0x71], ADC oversampling ratio. Default 16 */
+#define PARAMPIPE_ADC_OVERSAMPLE_ID       0x71
+#define PARAMPIPE_ADC_OVERSAMPLE_MINVALUE 0
+#define PARAMPIPE_ADC_OVERSAMPLE_MAXVALUE 65535
+uint16_t* ParamPipe_ADC_OVERSAMPLE = 0;
+
+
+/* Definitions for ADC_PRESCALER [0x72], ADC clock divider. Default 4 */
+#define PARAMPIPE_ADC_PRESCALER_ID       0x72
+#define PARAMPIPE_ADC_PRESCALER_MINVALUE 0
+#define PARAMPIPE_ADC_PRESCALER_MAXVALUE 255
+uint8_t* ParamPipe_ADC_PRESCALER = 0;
+
+
+/* Definitions for 12V_LIMIT [0x80], Current limit of the 12V rail (CH0) as a DAC53608 code: 0 = highest limit, 1023 = lowest. Default TODO */
+#define PARAMPIPE_12V_LIMIT_ID       0x80
+#define PARAMPIPE_12V_LIMIT_MINVALUE 0
+#define PARAMPIPE_12V_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_12V_LIMIT = 0;
+
+
+/* Definitions for 5V_LIMIT [0x81], Current limit of the 5V rail (CH0) as a DAC53608 code: 0 = highest limit, 1023 = lowest. Default TODO */
+#define PARAMPIPE_5V_LIMIT_ID       0x81
+#define PARAMPIPE_5V_LIMIT_MINVALUE 0
+#define PARAMPIPE_5V_LIMIT_MAXVALUE 1023
+uint16_t* ParamPipe_5V_LIMIT = 0;
 
 
 /* returns the parameter cast to an integer */
 int parampipe_getvalue(int id) {
 	switch (id) {
-	case PARAMPIPE_MAX_CURRENT_CH1_ID:
-		return (int)*ParamPipe_MAX_CURRENT_CH1;
-	case PARAMPIPE_MAX_CURRENT_CH2_ID:
-		return (int)*ParamPipe_MAX_CURRENT_CH2;
-	case PARAMPIPE_MAX_CURRENT_CH3_ID:
-		return (int)*ParamPipe_MAX_CURRENT_CH3;
-	case PARAMPIPE_MAX_CURRENT_CH4_ID:
-		return (int)*ParamPipe_MAX_CURRENT_CH4;
-	case PARAMPIPE_MAX_CURRENT_CH5_ID:
-		return (int)*ParamPipe_MAX_CURRENT_CH5;
-	case PARAMPIPE_MAX_CURRENT_CH6_ID:
-		return (int)*ParamPipe_MAX_CURRENT_CH6;
-	case PARAMPIPE_DUTY_CYCLE_CH7_ID:
-		return (int)*ParamPipe_DUTY_CYCLE_CH7;
-	case PARAMPIPE_DUTY_CYCLE_CH8_ID:
-		return (int)*ParamPipe_DUTY_CYCLE_CH8;
-	case PARAMPIPE_TIME_DELAY_MS_CH1_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH1;
-	case PARAMPIPE_TIME_DELAY_MS_CH2_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH2;
-	case PARAMPIPE_TIME_DELAY_MS_CH3_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH3;
-	case PARAMPIPE_TIME_DELAY_MS_CH4_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH4;
-	case PARAMPIPE_TIME_DELAY_MS_CH5_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH5;
-	case PARAMPIPE_TIME_DELAY_MS_CH6_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH6;
-	case PARAMPIPE_TIME_DELAY_MS_CH7_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH7;
-	case PARAMPIPE_TIME_DELAY_MS_CH8_ID:
-		return (int)*ParamPipe_TIME_DELAY_MS_CH8;
+	case PARAMPIPE_CH1_LIMIT_ID:
+		return (int)*ParamPipe_CH1_LIMIT;
+	case PARAMPIPE_CH2_LIMIT_ID:
+		return (int)*ParamPipe_CH2_LIMIT;
+	case PARAMPIPE_CH3_LIMIT_ID:
+		return (int)*ParamPipe_CH3_LIMIT;
+	case PARAMPIPE_CH4_LIMIT_ID:
+		return (int)*ParamPipe_CH4_LIMIT;
+	case PARAMPIPE_CH5_LIMIT_ID:
+		return (int)*ParamPipe_CH5_LIMIT;
+	case PARAMPIPE_CH6_LIMIT_ID:
+		return (int)*ParamPipe_CH6_LIMIT;
+	case PARAMPIPE_CH1_DELAY_ID:
+		return (int)*ParamPipe_CH1_DELAY;
+	case PARAMPIPE_CH2_DELAY_ID:
+		return (int)*ParamPipe_CH2_DELAY;
+	case PARAMPIPE_CH3_DELAY_ID:
+		return (int)*ParamPipe_CH3_DELAY;
+	case PARAMPIPE_CH4_DELAY_ID:
+		return (int)*ParamPipe_CH4_DELAY;
+	case PARAMPIPE_CH5_DELAY_ID:
+		return (int)*ParamPipe_CH5_DELAY;
+	case PARAMPIPE_CH6_DELAY_ID:
+		return (int)*ParamPipe_CH6_DELAY;
+	case PARAMPIPE_CH7_DELAY_ID:
+		return (int)*ParamPipe_CH7_DELAY;
+	case PARAMPIPE_CH8_DELAY_ID:
+		return (int)*ParamPipe_CH8_DELAY;
+	case PARAMPIPE_CH1_CTRL_ID:
+		return (int)*ParamPipe_CH1_CTRL;
+	case PARAMPIPE_CH2_CTRL_ID:
+		return (int)*ParamPipe_CH2_CTRL;
+	case PARAMPIPE_CH3_CTRL_ID:
+		return (int)*ParamPipe_CH3_CTRL;
+	case PARAMPIPE_CH4_CTRL_ID:
+		return (int)*ParamPipe_CH4_CTRL;
+	case PARAMPIPE_CH5_CTRL_ID:
+		return (int)*ParamPipe_CH5_CTRL;
+	case PARAMPIPE_CH6_CTRL_ID:
+		return (int)*ParamPipe_CH6_CTRL;
+	case PARAMPIPE_CH7_CTRL_ID:
+		return (int)*ParamPipe_CH7_CTRL;
+	case PARAMPIPE_CH8_CTRL_ID:
+		return (int)*ParamPipe_CH8_CTRL;
+	case PARAMPIPE_CHARGE_CTRL_ID:
+		return (int)*ParamPipe_CHARGE_CTRL;
+	case PARAMPIPE_CH1_LOGGED_ID:
+		return (int)*ParamPipe_CH1_LOGGED;
+	case PARAMPIPE_CH2_LOGGED_ID:
+		return (int)*ParamPipe_CH2_LOGGED;
+	case PARAMPIPE_CH3_LOGGED_ID:
+		return (int)*ParamPipe_CH3_LOGGED;
+	case PARAMPIPE_CH4_LOGGED_ID:
+		return (int)*ParamPipe_CH4_LOGGED;
+	case PARAMPIPE_CH5_LOGGED_ID:
+		return (int)*ParamPipe_CH5_LOGGED;
+	case PARAMPIPE_CH6_LOGGED_ID:
+		return (int)*ParamPipe_CH6_LOGGED;
+	case PARAMPIPE_CH7_LOGGED_ID:
+		return (int)*ParamPipe_CH7_LOGGED;
+	case PARAMPIPE_CH8_LOGGED_ID:
+		return (int)*ParamPipe_CH8_LOGGED;
+	case PARAMPIPE_CHARGE_LOGGED_ID:
+		return (int)*ParamPipe_CHARGE_LOGGED;
+	case PARAMPIPE_CH1_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH1_LAMP_CHECK;
+	case PARAMPIPE_CH2_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH2_LAMP_CHECK;
+	case PARAMPIPE_CH3_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH3_LAMP_CHECK;
+	case PARAMPIPE_CH4_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH4_LAMP_CHECK;
+	case PARAMPIPE_CH5_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH5_LAMP_CHECK;
+	case PARAMPIPE_CH6_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH6_LAMP_CHECK;
+	case PARAMPIPE_CH7_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH7_LAMP_CHECK;
+	case PARAMPIPE_CH8_LAMP_CHECK_ID:
+		return (int)*ParamPipe_CH8_LAMP_CHECK;
+	case PARAMPIPE_LV_THRESH_HIGH_ID:
+		return (int)*ParamPipe_LV_THRESH_HIGH;
+	case PARAMPIPE_LV_THRESH_LOW_ID:
+		return (int)*ParamPipe_LV_THRESH_LOW;
+	case PARAMPIPE_FAN_PWM_ID:
+		return (int)*ParamPipe_FAN_PWM;
+	case PARAMPIPE_PUMP_PWM_ID:
+		return (int)*ParamPipe_PUMP_PWM;
+	case PARAMPIPE_FAN_FREQ_PWM_ID:
+		return (int)*ParamPipe_FAN_FREQ_PWM;
+	case PARAMPIPE_ADC_SAMPLE_US_ID:
+		return (int)*ParamPipe_ADC_SAMPLE_US;
+	case PARAMPIPE_ADC_OVERSAMPLE_ID:
+		return (int)*ParamPipe_ADC_OVERSAMPLE;
+	case PARAMPIPE_ADC_PRESCALER_ID:
+		return (int)*ParamPipe_ADC_PRESCALER;
+	case PARAMPIPE_12V_LIMIT_ID:
+		return (int)*ParamPipe_12V_LIMIT;
+	case PARAMPIPE_5V_LIMIT_ID:
+		return (int)*ParamPipe_5V_LIMIT;
 	case 65535:
 		return VERSION_NUMBER;
 	}
@@ -167,69 +473,205 @@ int parampipe_getvalue(int id) {
 #pragma GCC diagnostic ignored "-Wtype-limits"
 void parampipe_setvalue(int id, int newval) {
 	switch (id) {
-	case PARAMPIPE_MAX_CURRENT_CH1_ID:
-		if ((uint16_t)newval <= 3000 && (uint16_t)newval >= 0)
-			*ParamPipe_MAX_CURRENT_CH1 = (uint16_t)newval; 
+	case PARAMPIPE_CH1_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_CH1_LIMIT = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_MAX_CURRENT_CH2_ID:
-		if ((uint16_t)newval <= 3000 && (uint16_t)newval >= 0)
-			*ParamPipe_MAX_CURRENT_CH2 = (uint16_t)newval; 
+	case PARAMPIPE_CH2_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_CH2_LIMIT = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_MAX_CURRENT_CH3_ID:
-		if ((uint16_t)newval <= 3000 && (uint16_t)newval >= 0)
-			*ParamPipe_MAX_CURRENT_CH3 = (uint16_t)newval; 
+	case PARAMPIPE_CH3_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_CH3_LIMIT = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_MAX_CURRENT_CH4_ID:
-		if ((uint16_t)newval <= 3000 && (uint16_t)newval >= 0)
-			*ParamPipe_MAX_CURRENT_CH4 = (uint16_t)newval; 
+	case PARAMPIPE_CH4_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_CH4_LIMIT = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_MAX_CURRENT_CH5_ID:
-		if ((uint16_t)newval <= 3000 && (uint16_t)newval >= 0)
-			*ParamPipe_MAX_CURRENT_CH5 = (uint16_t)newval; 
+	case PARAMPIPE_CH5_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_CH5_LIMIT = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_MAX_CURRENT_CH6_ID:
-		if ((uint16_t)newval <= 3000 && (uint16_t)newval >= 0)
-			*ParamPipe_MAX_CURRENT_CH6 = (uint16_t)newval; 
+	case PARAMPIPE_CH6_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_CH6_LIMIT = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_DUTY_CYCLE_CH7_ID:
-		if ((uint16_t)newval <= 65536 && (uint16_t)newval >= 0)
-			*ParamPipe_DUTY_CYCLE_CH7 = (uint16_t)newval; 
+	case PARAMPIPE_CH1_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH1_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_DUTY_CYCLE_CH8_ID:
-		if ((uint16_t)newval <= 65536 && (uint16_t)newval >= 0)
-			*ParamPipe_DUTY_CYCLE_CH8 = (uint16_t)newval; 
+	case PARAMPIPE_CH2_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH2_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH1_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH1 = (int16_t)newval; 
+	case PARAMPIPE_CH3_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH3_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH2_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH2 = (int16_t)newval; 
+	case PARAMPIPE_CH4_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH4_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH3_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH3 = (int16_t)newval; 
+	case PARAMPIPE_CH5_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH5_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH4_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH4 = (int16_t)newval; 
+	case PARAMPIPE_CH6_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH6_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH5_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH5 = (int16_t)newval; 
+	case PARAMPIPE_CH7_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH7_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH6_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH6 = (int16_t)newval; 
+	case PARAMPIPE_CH8_DELAY_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_CH8_DELAY = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH7_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH7 = (int16_t)newval; 
+	case PARAMPIPE_CH1_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH1_CTRL = (uint8_t)newval; 
 	break;
-	case PARAMPIPE_TIME_DELAY_MS_CH8_ID:
-		if ((int16_t)newval <= 32767 && (int16_t)newval >= -1)
-			*ParamPipe_TIME_DELAY_MS_CH8 = (int16_t)newval; 
+	case PARAMPIPE_CH2_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH2_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH3_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH3_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH4_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH4_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH5_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH5_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH6_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH6_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH7_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH7_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH8_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH8_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CHARGE_CTRL_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CHARGE_CTRL = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH1_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH1_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH2_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH2_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH3_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH3_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH4_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH4_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH5_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH5_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH6_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH6_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH7_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH7_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH8_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH8_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CHARGE_LOGGED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CHARGE_LOGGED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH1_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH1_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH2_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH2_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH3_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH3_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH4_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH4_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH5_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH5_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH6_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH6_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH7_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH7_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CH8_LAMP_CHECK_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_CH8_LAMP_CHECK = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_LV_THRESH_HIGH_ID:
+		if ((uint16_t)newval <= 4095 && (uint16_t)newval >= 0)
+			*ParamPipe_LV_THRESH_HIGH = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_LV_THRESH_LOW_ID:
+		if ((uint16_t)newval <= 4095 && (uint16_t)newval >= 0)
+			*ParamPipe_LV_THRESH_LOW = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_FAN_PWM_ID:
+		if ((uint16_t)newval <= 100 && (uint16_t)newval >= 0)
+			*ParamPipe_FAN_PWM = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_PUMP_PWM_ID:
+		if ((uint16_t)newval <= 100 && (uint16_t)newval >= 0)
+			*ParamPipe_PUMP_PWM = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_FAN_FREQ_PWM_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 1)
+			*ParamPipe_FAN_FREQ_PWM = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_ADC_SAMPLE_US_ID:
+		if ((uint32_t)newval <= 4294967295 && (uint32_t)newval >= 0)
+			*ParamPipe_ADC_SAMPLE_US = (uint32_t)newval; 
+	break;
+	case PARAMPIPE_ADC_OVERSAMPLE_ID:
+		if ((uint16_t)newval <= 65535 && (uint16_t)newval >= 0)
+			*ParamPipe_ADC_OVERSAMPLE = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_ADC_PRESCALER_ID:
+		if ((uint8_t)newval <= 255 && (uint8_t)newval >= 0)
+			*ParamPipe_ADC_PRESCALER = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_12V_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_12V_LIMIT = (uint16_t)newval; 
+	break;
+	case PARAMPIPE_5V_LIMIT_ID:
+		if ((uint16_t)newval <= 1023 && (uint16_t)newval >= 0)
+			*ParamPipe_5V_LIMIT = (uint16_t)newval; 
 	break;
 	}
 }

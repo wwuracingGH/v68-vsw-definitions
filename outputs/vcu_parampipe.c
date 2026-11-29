@@ -6,7 +6,7 @@
 
 #include <stdint.h>
 
-#define VERSION_NUMBER 3
+#define VERSION_NUMBER 4
 
 /* Definitions for APPS1_L [0x00], The lower bound of the apps 1 channel */
 #define PARAMPIPE_APPS1_L_ID       0x00
