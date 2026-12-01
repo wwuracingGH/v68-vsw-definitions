@@ -6,7 +6,7 @@
 
 #include <stdint.h>
 
-#define VERSION_NUMBER 3
+#define VERSION_NUMBER 1
 
 /* Definitions for Test [0], Not real */
 #define PARAMPIPE_Test_ID       0

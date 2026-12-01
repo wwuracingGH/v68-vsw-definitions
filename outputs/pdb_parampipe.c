@@ -6,7 +6,7 @@
 
 #include <stdint.h>
 
-#define VERSION_NUMBER 3
+#define VERSION_NUMBER 1
 
 /* Definitions for MAX_CURRENT_CH1 [0x00], The maximum current of channel 1 */
 #define PARAMPIPE_MAX_CURRENT_CH1_ID       0x00

@@ -210,6 +210,7 @@ const char* MC_Run_Errors[32] = {
     ""
 };
 
+#ifndef APPS_FAULT_BOUNDS /* checks to make sure things aren't defined twice */
 
 /* VCU */
 #define APPS_FAULT_MASK     0xFF00
@@ -228,6 +229,8 @@ const char* MC_Run_Errors[32] = {
 
 #define APPS_FAULT_DISAG_Pos    0xB
 #define APPS_FAULT_DISAG        (1 << APPS_FAULT_DISAG_Pos)
+
+#endif
 
 const char* VCU_Faults_String[16] = {
     // 0

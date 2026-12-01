@@ -6,7 +6,7 @@
 
 #include <stdint.h>
 
-#define VERSION_NUMBER 3
+#define VERSION_NUMBER 1
 
 /* Definitions for APPS1_L [0x00], The lower bound of the apps 1 channel */
 #define PARAMPIPE_APPS1_L_ID       0x00
@@ -106,116 +106,340 @@ uint16_t* ParamPipe_HARD_BRAKING = 0;
 uint16_t* ParamPipe_MAX_BRAKE_P = 0;
 
 
-/* Definitions for TorqueCurve_0 [0x10], Percentage of Max Torque at 0% pedal travel */
-#define PARAMPIPE_TorqueCurve_0_ID       0x10
-#define PARAMPIPE_TorqueCurve_0_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_0_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_0 = 0;
+/* Definitions for TORQUECURVE_0 [0x10], Percentage of Max Torque at 0% pedal travel */
+#define PARAMPIPE_TORQUECURVE_0_ID       0x10
+#define PARAMPIPE_TORQUECURVE_0_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_0_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_0 = 0;
 
 
-/* Definitions for TorqueCurve_1 [0x11], Percentage of Max Torque at 6.25% pedal travel */
-#define PARAMPIPE_TorqueCurve_1_ID       0x11
-#define PARAMPIPE_TorqueCurve_1_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_1_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_1 = 0;
+/* Definitions for TORQUECURVE_1 [0x11], Percentage of Max Torque at 6.25% pedal travel */
+#define PARAMPIPE_TORQUECURVE_1_ID       0x11
+#define PARAMPIPE_TORQUECURVE_1_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_1_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_1 = 0;
 
 
-/* Definitions for TorqueCurve_2 [0x12], Percentage of Max Torque at 12.5% pedal travel */
-#define PARAMPIPE_TorqueCurve_2_ID       0x12
-#define PARAMPIPE_TorqueCurve_2_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_2_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_2 = 0;
+/* Definitions for TORQUECURVE_2 [0x12], Percentage of Max Torque at 12.5% pedal travel */
+#define PARAMPIPE_TORQUECURVE_2_ID       0x12
+#define PARAMPIPE_TORQUECURVE_2_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_2_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_2 = 0;
 
 
-/* Definitions for TorqueCurve_3 [0x13], Percentage of Max Torque at 18.75% pedal travel */
-#define PARAMPIPE_TorqueCurve_3_ID       0x13
-#define PARAMPIPE_TorqueCurve_3_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_3_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_3 = 0;
+/* Definitions for TORQUECURVE_3 [0x13], Percentage of Max Torque at 18.75% pedal travel */
+#define PARAMPIPE_TORQUECURVE_3_ID       0x13
+#define PARAMPIPE_TORQUECURVE_3_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_3_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_3 = 0;
 
 
-/* Definitions for TorqueCurve_4 [0x14], Percentage of Max Torque at 25% pedal travel */
-#define PARAMPIPE_TorqueCurve_4_ID       0x14
-#define PARAMPIPE_TorqueCurve_4_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_4_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_4 = 0;
+/* Definitions for TORQUECURVE_4 [0x14], Percentage of Max Torque at 25% pedal travel */
+#define PARAMPIPE_TORQUECURVE_4_ID       0x14
+#define PARAMPIPE_TORQUECURVE_4_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_4_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_4 = 0;
 
 
-/* Definitions for TorqueCurve_5 [0x15], Percentage of Max Torque at 31.25% pedal travel */
-#define PARAMPIPE_TorqueCurve_5_ID       0x15
-#define PARAMPIPE_TorqueCurve_5_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_5_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_5 = 0;
+/* Definitions for TORQUECURVE_5 [0x15], Percentage of Max Torque at 31.25% pedal travel */
+#define PARAMPIPE_TORQUECURVE_5_ID       0x15
+#define PARAMPIPE_TORQUECURVE_5_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_5_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_5 = 0;
 
 
-/* Definitions for TorqueCurve_6 [0x16], Percentage of Max Torque at 37.5% pedal travel */
-#define PARAMPIPE_TorqueCurve_6_ID       0x16
-#define PARAMPIPE_TorqueCurve_6_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_6_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_6 = 0;
+/* Definitions for TORQUECURVE_6 [0x16], Percentage of Max Torque at 37.5% pedal travel */
+#define PARAMPIPE_TORQUECURVE_6_ID       0x16
+#define PARAMPIPE_TORQUECURVE_6_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_6_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_6 = 0;
 
 
-/* Definitions for TorqueCurve_7 [0x17], Percentage of Max Torque at 43.75% pedal travel */
-#define PARAMPIPE_TorqueCurve_7_ID       0x17
-#define PARAMPIPE_TorqueCurve_7_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_7_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_7 = 0;
+/* Definitions for TORQUECURVE_7 [0x17], Percentage of Max Torque at 43.75% pedal travel */
+#define PARAMPIPE_TORQUECURVE_7_ID       0x17
+#define PARAMPIPE_TORQUECURVE_7_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_7_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_7 = 0;
 
 
-/* Definitions for TorqueCurve_8 [0x18], Percentage of Max Torque at 50% pedal travel */
-#define PARAMPIPE_TorqueCurve_8_ID       0x18
-#define PARAMPIPE_TorqueCurve_8_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_8_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_8 = 0;
+/* Definitions for TORQUECURVE_8 [0x18], Percentage of Max Torque at 50% pedal travel */
+#define PARAMPIPE_TORQUECURVE_8_ID       0x18
+#define PARAMPIPE_TORQUECURVE_8_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_8_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_8 = 0;
 
 
-/* Definitions for TorqueCurve_9 [0x19], Percentage of Max Torque at 56.25% pedal travel */
-#define PARAMPIPE_TorqueCurve_9_ID       0x19
-#define PARAMPIPE_TorqueCurve_9_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_9_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_9 = 0;
+/* Definitions for TORQUECURVE_9 [0x19], Percentage of Max Torque at 56.25% pedal travel */
+#define PARAMPIPE_TORQUECURVE_9_ID       0x19
+#define PARAMPIPE_TORQUECURVE_9_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_9_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_9 = 0;
 
 
-/* Definitions for TorqueCurve_10 [0x1A], Percentage of Max Torque at 62.5% pedal travel */
-#define PARAMPIPE_TorqueCurve_10_ID       0x1A
-#define PARAMPIPE_TorqueCurve_10_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_10_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_10 = 0;
+/* Definitions for TORQUECURVE_10 [0x1A], Percentage of Max Torque at 62.5% pedal travel */
+#define PARAMPIPE_TORQUECURVE_10_ID       0x1A
+#define PARAMPIPE_TORQUECURVE_10_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_10_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_10 = 0;
 
 
-/* Definitions for TorqueCurve_11 [0x1B], Percentage of Max Torque at 68.75% pedal travel */
-#define PARAMPIPE_TorqueCurve_11_ID       0x1B
-#define PARAMPIPE_TorqueCurve_11_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_11_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_11 = 0;
+/* Definitions for TORQUECURVE_11 [0x1B], Percentage of Max Torque at 68.75% pedal travel */
+#define PARAMPIPE_TORQUECURVE_11_ID       0x1B
+#define PARAMPIPE_TORQUECURVE_11_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_11_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_11 = 0;
 
 
-/* Definitions for TorqueCurve_12 [0x1C], Percentage of Max Torque at 75% pedal travel */
-#define PARAMPIPE_TorqueCurve_12_ID       0x1C
-#define PARAMPIPE_TorqueCurve_12_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_12_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_12 = 0;
+/* Definitions for TORQUECURVE_12 [0x1C], Percentage of Max Torque at 75% pedal travel */
+#define PARAMPIPE_TORQUECURVE_12_ID       0x1C
+#define PARAMPIPE_TORQUECURVE_12_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_12_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_12 = 0;
 
 
-/* Definitions for TorqueCurve_13 [0x1D], Percentage of Max Torque at 81.25% pedal travel */
-#define PARAMPIPE_TorqueCurve_13_ID       0x1D
-#define PARAMPIPE_TorqueCurve_13_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_13_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_13 = 0;
+/* Definitions for TORQUECURVE_13 [0x1D], Percentage of Max Torque at 81.25% pedal travel */
+#define PARAMPIPE_TORQUECURVE_13_ID       0x1D
+#define PARAMPIPE_TORQUECURVE_13_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_13_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_13 = 0;
 
 
-/* Definitions for TorqueCurve_14 [0x1E], Percentage of Max Torque at 87.5% pedal travel */
-#define PARAMPIPE_TorqueCurve_14_ID       0x1E
-#define PARAMPIPE_TorqueCurve_14_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_14_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_14 = 0;
+/* Definitions for TORQUECURVE_14 [0x1E], Percentage of Max Torque at 87.5% pedal travel */
+#define PARAMPIPE_TORQUECURVE_14_ID       0x1E
+#define PARAMPIPE_TORQUECURVE_14_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_14_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_14 = 0;
 
 
-/* Definitions for TorqueCurve_15 [0x1F], Percentage of Max Torque at 93.75% pedal travel */
-#define PARAMPIPE_TorqueCurve_15_ID       0x1F
-#define PARAMPIPE_TorqueCurve_15_MINVALUE -10000
-#define PARAMPIPE_TorqueCurve_15_MAXVALUE 10000
-int16_t* ParamPipe_TorqueCurve_15 = 0;
+/* Definitions for TORQUECURVE_15 [0x1F], Percentage of Max Torque at 93.75% pedal travel */
+#define PARAMPIPE_TORQUECURVE_15_ID       0x1F
+#define PARAMPIPE_TORQUECURVE_15_MINVALUE -10000
+#define PARAMPIPE_TORQUECURVE_15_MAXVALUE 10000
+int16_t* ParamPipe_TORQUECURVE_15 = 0;
+
+
+/* Definitions for ACCELERATION_G [0x20], Acceleration due to gravity */
+#define PARAMPIPE_ACCELERATION_G_ID       0x20
+#define PARAMPIPE_ACCELERATION_G_MINVALUE 9.8
+#define PARAMPIPE_ACCELERATION_G_MAXVALUE 9.81
+float* ParamPipe_ACCELERATION_G = 0;
+
+
+/* Definitions for VEHICLE_MASS [0x21], Mass of the vehicle with the driver */
+#define PARAMPIPE_VEHICLE_MASS_ID       0x21
+#define PARAMPIPE_VEHICLE_MASS_MINVALUE 200
+#define PARAMPIPE_VEHICLE_MASS_MAXVALUE 300
+float* ParamPipe_VEHICLE_MASS = 0;
+
+
+/* Definitions for TIRE_RADIUS [0x22], Radius of the tires */
+#define PARAMPIPE_TIRE_RADIUS_ID       0x22
+#define PARAMPIPE_TIRE_RADIUS_MINVALUE 0.18
+#define PARAMPIPE_TIRE_RADIUS_MAXVALUE 0.22
+float* ParamPipe_TIRE_RADIUS = 0;
+
+
+/* Definitions for FINAL_DRIVE_RATIO [0x23], Final drive ratio */
+#define PARAMPIPE_FINAL_DRIVE_RATIO_ID       0x23
+#define PARAMPIPE_FINAL_DRIVE_RATIO_MINVALUE 2
+#define PARAMPIPE_FINAL_DRIVE_RATIO_MAXVALUE 4
+float* ParamPipe_FINAL_DRIVE_RATIO = 0;
+
+
+/* Definitions for MAX_SPEED_MS [0x24], Fastest speed achived by the vehicle for the purposes of efficiency lookups */
+#define PARAMPIPE_MAX_SPEED_MS_ID       0x24
+#define PARAMPIPE_MAX_SPEED_MS_MINVALUE 35
+#define PARAMPIPE_MAX_SPEED_MS_MAXVALUE 60
+float* ParamPipe_MAX_SPEED_MS = 0;
+
+
+/* Definitions for SLIPRATIO_TARGET [0x25], Target for the slip ratio */
+#define PARAMPIPE_SLIPRATIO_TARGET_ID       0x25
+#define PARAMPIPE_SLIPRATIO_TARGET_MINVALUE 0.05
+#define PARAMPIPE_SLIPRATIO_TARGET_MAXVALUE 0.15
+float* ParamPipe_SLIPRATIO_TARGET = 0;
+
+
+/* Definitions for MAX_ACCEL_X_Pos [0x26], Maximum X axis acceleration magnitude of the vehicle under acceleration */
+#define PARAMPIPE_MAX_ACCEL_X_Pos_ID       0x26
+#define PARAMPIPE_MAX_ACCEL_X_Pos_MINVALUE 5.88
+#define PARAMPIPE_MAX_ACCEL_X_Pos_MAXVALUE 15.696
+float* ParamPipe_MAX_ACCEL_X_Pos = 0;
+
+
+/* Definitions for MAX_ACCEL_X_Neg [0x27], Maximum X axis acceleration magnitude of the vehicle under braking */
+#define PARAMPIPE_MAX_ACCEL_X_Neg_ID       0x27
+#define PARAMPIPE_MAX_ACCEL_X_Neg_MINVALUE 9.8
+#define PARAMPIPE_MAX_ACCEL_X_Neg_MAXVALUE 15.696
+float* ParamPipe_MAX_ACCEL_X_Neg = 0;
+
+
+/* Definitions for MAX_ACCEL_Y [0x28], Maximum Y axis acceleration magnitude of the vehicle */
+#define PARAMPIPE_MAX_ACCEL_Y_ID       0x28
+#define PARAMPIPE_MAX_ACCEL_Y_MINVALUE 9.8
+#define PARAMPIPE_MAX_ACCEL_Y_MAXVALUE 15.696
+float* ParamPipe_MAX_ACCEL_Y = 0;
+
+
+/* Definitions for REGEN_START [0x29], Cuttoff speed for regen */
+#define PARAMPIPE_REGEN_START_ID       0x29
+#define PARAMPIPE_REGEN_START_MINVALUE 0
+#define PARAMPIPE_REGEN_START_MAXVALUE 50
+float* ParamPipe_REGEN_START = 0;
+
+
+/* Definitions for REGEN_END [0x2A], Speed at which regen is able to exist at maximum power */
+#define PARAMPIPE_REGEN_END_ID       0x2A
+#define PARAMPIPE_REGEN_END_MINVALUE 0
+#define PARAMPIPE_REGEN_END_MAXVALUE 50
+float* ParamPipe_REGEN_END = 0;
+
+
+/* Definitions for MAX_POWER [0x2B], Maximum power limit according to the VCU */
+#define PARAMPIPE_MAX_POWER_ID       0x2B
+#define PARAMPIPE_MAX_POWER_MINVALUE 0
+#define PARAMPIPE_MAX_POWER_MAXVALUE 80000
+float* ParamPipe_MAX_POWER = 0;
+
+
+/* Definitions for TORQUE_PID_KP [0x2C], Proportional parameter for the slip ratio controller */
+#define PARAMPIPE_TORQUE_PID_KP_ID       0x2C
+#define PARAMPIPE_TORQUE_PID_KP_MINVALUE 0
+#define PARAMPIPE_TORQUE_PID_KP_MAXVALUE 10
+float* ParamPipe_TORQUE_PID_KP = 0;
+
+
+/* Definitions for TORQUE_PID_KI [0x2D], Integral parameter for the slip ratio controller */
+#define PARAMPIPE_TORQUE_PID_KI_ID       0x2D
+#define PARAMPIPE_TORQUE_PID_KI_MINVALUE 0
+#define PARAMPIPE_TORQUE_PID_KI_MAXVALUE 10
+float* ParamPipe_TORQUE_PID_KI = 0;
+
+
+/* Definitions for SLIP_CTRL_ENABLED [0x2E], Enable bit for slip ratio target controller */
+#define PARAMPIPE_SLIP_CTRL_ENABLED_ID       0x2E
+#define PARAMPIPE_SLIP_CTRL_ENABLED_MINVALUE 0
+#define PARAMPIPE_SLIP_CTRL_ENABLED_MAXVALUE 1
+uint8_t* ParamPipe_SLIP_CTRL_ENABLED = 0;
+
+
+/* Definitions for KW_LIMIT_ENABLED [0x2F], Enable bit for power limiting */
+#define PARAMPIPE_KW_LIMIT_ENABLED_ID       0x2F
+#define PARAMPIPE_KW_LIMIT_ENABLED_MINVALUE 0
+#define PARAMPIPE_KW_LIMIT_ENABLED_MAXVALUE 1
+uint8_t* ParamPipe_KW_LIMIT_ENABLED = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_0 [0x30], CM200 efficiency at 6.25% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_0_ID       0x30
+#define PARAMPIPE_CM200_EFFICIENCY_0_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_0_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_0 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_1 [0x31], CM200 efficiency at 12.5% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_1_ID       0x31
+#define PARAMPIPE_CM200_EFFICIENCY_1_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_1_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_1 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_2 [0x32], CM200 efficiency at 18.75% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_2_ID       0x32
+#define PARAMPIPE_CM200_EFFICIENCY_2_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_2_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_2 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_3 [0x33], CM200 efficiency at 25% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_3_ID       0x33
+#define PARAMPIPE_CM200_EFFICIENCY_3_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_3_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_3 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_4 [0x34], CM200 efficiency at 31.25% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_4_ID       0x34
+#define PARAMPIPE_CM200_EFFICIENCY_4_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_4_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_4 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_5 [0x35], CM200 efficiency at 37.5% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_5_ID       0x35
+#define PARAMPIPE_CM200_EFFICIENCY_5_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_5_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_5 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_6 [0x36], CM200 efficiency at 43.75% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_6_ID       0x36
+#define PARAMPIPE_CM200_EFFICIENCY_6_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_6_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_6 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_7 [0x37], CM200 efficiency at 50% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_7_ID       0x37
+#define PARAMPIPE_CM200_EFFICIENCY_7_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_7_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_7 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_8 [0x38], CM200 efficiency at 56.25% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_8_ID       0x38
+#define PARAMPIPE_CM200_EFFICIENCY_8_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_8_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_8 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_9 [0x39], CM200 efficiency at 62.5% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_9_ID       0x39
+#define PARAMPIPE_CM200_EFFICIENCY_9_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_9_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_9 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_10 [0x3A], CM200 efficiency at 68.75% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_10_ID       0x3A
+#define PARAMPIPE_CM200_EFFICIENCY_10_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_10_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_10 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_11 [0x3B], CM200 efficiency at 75% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_11_ID       0x3B
+#define PARAMPIPE_CM200_EFFICIENCY_11_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_11_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_11 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_12 [0x3C], CM200 efficiency at 81.25% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_12_ID       0x3C
+#define PARAMPIPE_CM200_EFFICIENCY_12_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_12_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_12 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_13 [0x3D], CM200 efficiency at 87.5% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_13_ID       0x3D
+#define PARAMPIPE_CM200_EFFICIENCY_13_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_13_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_13 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_14 [0x3E], CM200 efficiency at 93.75% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_14_ID       0x3E
+#define PARAMPIPE_CM200_EFFICIENCY_14_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_14_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_14 = 0;
+
+
+/* Definitions for CM200_EFFICIENCY_15 [0x3F], CM200 efficiency at 100% speed */
+#define PARAMPIPE_CM200_EFFICIENCY_15_ID       0x3F
+#define PARAMPIPE_CM200_EFFICIENCY_15_MINVALUE 0
+#define PARAMPIPE_CM200_EFFICIENCY_15_MAXVALUE 1
+float* ParamPipe_CM200_EFFICIENCY_15 = 0;
 
 
 /* returns the parameter cast to an integer */
@@ -249,38 +473,102 @@ int parampipe_getvalue(int id) {
 		return (int)*ParamPipe_HARD_BRAKING;
 	case PARAMPIPE_MAX_BRAKE_P_ID:
 		return (int)*ParamPipe_MAX_BRAKE_P;
-	case PARAMPIPE_TorqueCurve_0_ID:
-		return (int)*ParamPipe_TorqueCurve_0;
-	case PARAMPIPE_TorqueCurve_1_ID:
-		return (int)*ParamPipe_TorqueCurve_1;
-	case PARAMPIPE_TorqueCurve_2_ID:
-		return (int)*ParamPipe_TorqueCurve_2;
-	case PARAMPIPE_TorqueCurve_3_ID:
-		return (int)*ParamPipe_TorqueCurve_3;
-	case PARAMPIPE_TorqueCurve_4_ID:
-		return (int)*ParamPipe_TorqueCurve_4;
-	case PARAMPIPE_TorqueCurve_5_ID:
-		return (int)*ParamPipe_TorqueCurve_5;
-	case PARAMPIPE_TorqueCurve_6_ID:
-		return (int)*ParamPipe_TorqueCurve_6;
-	case PARAMPIPE_TorqueCurve_7_ID:
-		return (int)*ParamPipe_TorqueCurve_7;
-	case PARAMPIPE_TorqueCurve_8_ID:
-		return (int)*ParamPipe_TorqueCurve_8;
-	case PARAMPIPE_TorqueCurve_9_ID:
-		return (int)*ParamPipe_TorqueCurve_9;
-	case PARAMPIPE_TorqueCurve_10_ID:
-		return (int)*ParamPipe_TorqueCurve_10;
-	case PARAMPIPE_TorqueCurve_11_ID:
-		return (int)*ParamPipe_TorqueCurve_11;
-	case PARAMPIPE_TorqueCurve_12_ID:
-		return (int)*ParamPipe_TorqueCurve_12;
-	case PARAMPIPE_TorqueCurve_13_ID:
-		return (int)*ParamPipe_TorqueCurve_13;
-	case PARAMPIPE_TorqueCurve_14_ID:
-		return (int)*ParamPipe_TorqueCurve_14;
-	case PARAMPIPE_TorqueCurve_15_ID:
-		return (int)*ParamPipe_TorqueCurve_15;
+	case PARAMPIPE_TORQUECURVE_0_ID:
+		return (int)*ParamPipe_TORQUECURVE_0;
+	case PARAMPIPE_TORQUECURVE_1_ID:
+		return (int)*ParamPipe_TORQUECURVE_1;
+	case PARAMPIPE_TORQUECURVE_2_ID:
+		return (int)*ParamPipe_TORQUECURVE_2;
+	case PARAMPIPE_TORQUECURVE_3_ID:
+		return (int)*ParamPipe_TORQUECURVE_3;
+	case PARAMPIPE_TORQUECURVE_4_ID:
+		return (int)*ParamPipe_TORQUECURVE_4;
+	case PARAMPIPE_TORQUECURVE_5_ID:
+		return (int)*ParamPipe_TORQUECURVE_5;
+	case PARAMPIPE_TORQUECURVE_6_ID:
+		return (int)*ParamPipe_TORQUECURVE_6;
+	case PARAMPIPE_TORQUECURVE_7_ID:
+		return (int)*ParamPipe_TORQUECURVE_7;
+	case PARAMPIPE_TORQUECURVE_8_ID:
+		return (int)*ParamPipe_TORQUECURVE_8;
+	case PARAMPIPE_TORQUECURVE_9_ID:
+		return (int)*ParamPipe_TORQUECURVE_9;
+	case PARAMPIPE_TORQUECURVE_10_ID:
+		return (int)*ParamPipe_TORQUECURVE_10;
+	case PARAMPIPE_TORQUECURVE_11_ID:
+		return (int)*ParamPipe_TORQUECURVE_11;
+	case PARAMPIPE_TORQUECURVE_12_ID:
+		return (int)*ParamPipe_TORQUECURVE_12;
+	case PARAMPIPE_TORQUECURVE_13_ID:
+		return (int)*ParamPipe_TORQUECURVE_13;
+	case PARAMPIPE_TORQUECURVE_14_ID:
+		return (int)*ParamPipe_TORQUECURVE_14;
+	case PARAMPIPE_TORQUECURVE_15_ID:
+		return (int)*ParamPipe_TORQUECURVE_15;
+	case PARAMPIPE_ACCELERATION_G_ID:
+		return (int)*ParamPipe_ACCELERATION_G;
+	case PARAMPIPE_VEHICLE_MASS_ID:
+		return (int)*ParamPipe_VEHICLE_MASS;
+	case PARAMPIPE_TIRE_RADIUS_ID:
+		return (int)*ParamPipe_TIRE_RADIUS;
+	case PARAMPIPE_FINAL_DRIVE_RATIO_ID:
+		return (int)*ParamPipe_FINAL_DRIVE_RATIO;
+	case PARAMPIPE_MAX_SPEED_MS_ID:
+		return (int)*ParamPipe_MAX_SPEED_MS;
+	case PARAMPIPE_SLIPRATIO_TARGET_ID:
+		return (int)*ParamPipe_SLIPRATIO_TARGET;
+	case PARAMPIPE_MAX_ACCEL_X_Pos_ID:
+		return (int)*ParamPipe_MAX_ACCEL_X_Pos;
+	case PARAMPIPE_MAX_ACCEL_X_Neg_ID:
+		return (int)*ParamPipe_MAX_ACCEL_X_Neg;
+	case PARAMPIPE_MAX_ACCEL_Y_ID:
+		return (int)*ParamPipe_MAX_ACCEL_Y;
+	case PARAMPIPE_REGEN_START_ID:
+		return (int)*ParamPipe_REGEN_START;
+	case PARAMPIPE_REGEN_END_ID:
+		return (int)*ParamPipe_REGEN_END;
+	case PARAMPIPE_MAX_POWER_ID:
+		return (int)*ParamPipe_MAX_POWER;
+	case PARAMPIPE_TORQUE_PID_KP_ID:
+		return (int)*ParamPipe_TORQUE_PID_KP;
+	case PARAMPIPE_TORQUE_PID_KI_ID:
+		return (int)*ParamPipe_TORQUE_PID_KI;
+	case PARAMPIPE_SLIP_CTRL_ENABLED_ID:
+		return (int)*ParamPipe_SLIP_CTRL_ENABLED;
+	case PARAMPIPE_KW_LIMIT_ENABLED_ID:
+		return (int)*ParamPipe_KW_LIMIT_ENABLED;
+	case PARAMPIPE_CM200_EFFICIENCY_0_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_0;
+	case PARAMPIPE_CM200_EFFICIENCY_1_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_1;
+	case PARAMPIPE_CM200_EFFICIENCY_2_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_2;
+	case PARAMPIPE_CM200_EFFICIENCY_3_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_3;
+	case PARAMPIPE_CM200_EFFICIENCY_4_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_4;
+	case PARAMPIPE_CM200_EFFICIENCY_5_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_5;
+	case PARAMPIPE_CM200_EFFICIENCY_6_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_6;
+	case PARAMPIPE_CM200_EFFICIENCY_7_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_7;
+	case PARAMPIPE_CM200_EFFICIENCY_8_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_8;
+	case PARAMPIPE_CM200_EFFICIENCY_9_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_9;
+	case PARAMPIPE_CM200_EFFICIENCY_10_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_10;
+	case PARAMPIPE_CM200_EFFICIENCY_11_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_11;
+	case PARAMPIPE_CM200_EFFICIENCY_12_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_12;
+	case PARAMPIPE_CM200_EFFICIENCY_13_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_13;
+	case PARAMPIPE_CM200_EFFICIENCY_14_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_14;
+	case PARAMPIPE_CM200_EFFICIENCY_15_ID:
+		return (int)*ParamPipe_CM200_EFFICIENCY_15;
 	case 65535:
 		return VERSION_NUMBER;
 	}
@@ -349,69 +637,197 @@ void parampipe_setvalue(int id, int newval) {
 		if ((uint16_t)newval <= 5000 && (uint16_t)newval >= 0)
 			*ParamPipe_MAX_BRAKE_P = (uint16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_0_ID:
+	case PARAMPIPE_TORQUECURVE_0_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_0 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_0 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_1_ID:
+	case PARAMPIPE_TORQUECURVE_1_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_1 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_1 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_2_ID:
+	case PARAMPIPE_TORQUECURVE_2_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_2 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_2 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_3_ID:
+	case PARAMPIPE_TORQUECURVE_3_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_3 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_3 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_4_ID:
+	case PARAMPIPE_TORQUECURVE_4_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_4 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_4 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_5_ID:
+	case PARAMPIPE_TORQUECURVE_5_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_5 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_5 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_6_ID:
+	case PARAMPIPE_TORQUECURVE_6_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_6 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_6 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_7_ID:
+	case PARAMPIPE_TORQUECURVE_7_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_7 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_7 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_8_ID:
+	case PARAMPIPE_TORQUECURVE_8_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_8 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_8 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_9_ID:
+	case PARAMPIPE_TORQUECURVE_9_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_9 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_9 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_10_ID:
+	case PARAMPIPE_TORQUECURVE_10_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_10 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_10 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_11_ID:
+	case PARAMPIPE_TORQUECURVE_11_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_11 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_11 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_12_ID:
+	case PARAMPIPE_TORQUECURVE_12_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_12 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_12 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_13_ID:
+	case PARAMPIPE_TORQUECURVE_13_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_13 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_13 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_14_ID:
+	case PARAMPIPE_TORQUECURVE_14_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_14 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_14 = (int16_t)newval; 
 	break;
-	case PARAMPIPE_TorqueCurve_15_ID:
+	case PARAMPIPE_TORQUECURVE_15_ID:
 		if ((int16_t)newval <= 10000 && (int16_t)newval >= -10000)
-			*ParamPipe_TorqueCurve_15 = (int16_t)newval; 
+			*ParamPipe_TORQUECURVE_15 = (int16_t)newval; 
+	break;
+	case PARAMPIPE_ACCELERATION_G_ID:
+		if ((float)newval <= 9.81 && (float)newval >= 9.8)
+			*ParamPipe_ACCELERATION_G = (float)newval; 
+	break;
+	case PARAMPIPE_VEHICLE_MASS_ID:
+		if ((float)newval <= 300 && (float)newval >= 200)
+			*ParamPipe_VEHICLE_MASS = (float)newval; 
+	break;
+	case PARAMPIPE_TIRE_RADIUS_ID:
+		if ((float)newval <= 0.22 && (float)newval >= 0.18)
+			*ParamPipe_TIRE_RADIUS = (float)newval; 
+	break;
+	case PARAMPIPE_FINAL_DRIVE_RATIO_ID:
+		if ((float)newval <= 4 && (float)newval >= 2)
+			*ParamPipe_FINAL_DRIVE_RATIO = (float)newval; 
+	break;
+	case PARAMPIPE_MAX_SPEED_MS_ID:
+		if ((float)newval <= 60 && (float)newval >= 35)
+			*ParamPipe_MAX_SPEED_MS = (float)newval; 
+	break;
+	case PARAMPIPE_SLIPRATIO_TARGET_ID:
+		if ((float)newval <= 0.15 && (float)newval >= 0.05)
+			*ParamPipe_SLIPRATIO_TARGET = (float)newval; 
+	break;
+	case PARAMPIPE_MAX_ACCEL_X_Pos_ID:
+		if ((float)newval <= 15.696 && (float)newval >= 5.88)
+			*ParamPipe_MAX_ACCEL_X_Pos = (float)newval; 
+	break;
+	case PARAMPIPE_MAX_ACCEL_X_Neg_ID:
+		if ((float)newval <= 15.696 && (float)newval >= 9.8)
+			*ParamPipe_MAX_ACCEL_X_Neg = (float)newval; 
+	break;
+	case PARAMPIPE_MAX_ACCEL_Y_ID:
+		if ((float)newval <= 15.696 && (float)newval >= 9.8)
+			*ParamPipe_MAX_ACCEL_Y = (float)newval; 
+	break;
+	case PARAMPIPE_REGEN_START_ID:
+		if ((float)newval <= 50 && (float)newval >= 0)
+			*ParamPipe_REGEN_START = (float)newval; 
+	break;
+	case PARAMPIPE_REGEN_END_ID:
+		if ((float)newval <= 50 && (float)newval >= 0)
+			*ParamPipe_REGEN_END = (float)newval; 
+	break;
+	case PARAMPIPE_MAX_POWER_ID:
+		if ((float)newval <= 80000 && (float)newval >= 0)
+			*ParamPipe_MAX_POWER = (float)newval; 
+	break;
+	case PARAMPIPE_TORQUE_PID_KP_ID:
+		if ((float)newval <= 10 && (float)newval >= 0)
+			*ParamPipe_TORQUE_PID_KP = (float)newval; 
+	break;
+	case PARAMPIPE_TORQUE_PID_KI_ID:
+		if ((float)newval <= 10 && (float)newval >= 0)
+			*ParamPipe_TORQUE_PID_KI = (float)newval; 
+	break;
+	case PARAMPIPE_SLIP_CTRL_ENABLED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_SLIP_CTRL_ENABLED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_KW_LIMIT_ENABLED_ID:
+		if ((uint8_t)newval <= 1 && (uint8_t)newval >= 0)
+			*ParamPipe_KW_LIMIT_ENABLED = (uint8_t)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_0_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_0 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_1_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_1 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_2_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_2 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_3_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_3 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_4_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_4 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_5_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_5 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_6_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_6 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_7_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_7 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_8_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_8 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_9_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_9 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_10_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_10 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_11_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_11 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_12_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_12 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_13_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_13 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_14_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_14 = (float)newval; 
+	break;
+	case PARAMPIPE_CM200_EFFICIENCY_15_ID:
+		if ((float)newval <= 1 && (float)newval >= 0)
+			*ParamPipe_CM200_EFFICIENCY_15 = (float)newval; 
 	break;
 	}
 }

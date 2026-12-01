@@ -9,23 +9,55 @@ ID,Channel,Type,Multiplier,Minimum,Maximum,Unit,Hint
 0x07,APPS4_H,uint16_t,1,0,4096,,The upper bound of the apps 4 channel
 0x08,BPS_S_MIN,uint16_t,1,0,4096,,The lower bound of the brake pressure sensors
 0x09,BPS_S_MAX,uint16_t,1,0,4096,,The upper bound of the brake pressure sensors
-0x0A,BPS_F_BIAS,uint16_t,20/13107,0,65535,%,The brake bias
+0x0A,BPS_F_BIAS,uint16_t,100/65535,0,65535,%,The brake bias
 0x0C,MAX_TORQUE ,uint16_t,0.1,0,2200,Nm,The absolute maximum torque the CM200 will be sent by the VCU
 0x0D,HARD_BRAKING,uint16_t,0.1,0,5000,Bar,At what pressure will APPS/BSE Plausability trip
 0x0E,MAX_BRAKE_P,uint16_t,0.1,0,5000,Bar,What is the maximum shared pressure of the brake system (keep at 300 bar)
-0x10,TorqueCurve_0,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 0% pedal travel
-0x11,TorqueCurve_1,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 6.25% pedal travel
-0x12,TorqueCurve_2,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 12.5% pedal travel
-0x13,TorqueCurve_3,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 18.75% pedal travel
-0x14,TorqueCurve_4,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 25% pedal travel
-0x15,TorqueCurve_5,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 31.25% pedal travel
-0x16,TorqueCurve_6,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 37.5% pedal travel
-0x17,TorqueCurve_7,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 43.75% pedal travel
-0x18,TorqueCurve_8,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 50% pedal travel
-0x19,TorqueCurve_9,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 56.25% pedal travel
-0x1A,TorqueCurve_10,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 62.5% pedal travel
-0x1B,TorqueCurve_11,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 68.75% pedal travel
-0x1C,TorqueCurve_12,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 75% pedal travel
-0x1D,TorqueCurve_13,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 81.25% pedal travel
-0x1E,TorqueCurve_14,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 87.5% pedal travel
-0x1F,TorqueCurve_15,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 93.75% pedal travel
+0x10,TORQUECURVE_0,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 0% pedal travel
+0x11,TORQUECURVE_1,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 6.25% pedal travel
+0x12,TORQUECURVE_2,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 12.5% pedal travel
+0x13,TORQUECURVE_3,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 18.75% pedal travel
+0x14,TORQUECURVE_4,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 25% pedal travel
+0x15,TORQUECURVE_5,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 31.25% pedal travel
+0x16,TORQUECURVE_6,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 37.5% pedal travel
+0x17,TORQUECURVE_7,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 43.75% pedal travel
+0x18,TORQUECURVE_8,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 50% pedal travel
+0x19,TORQUECURVE_9,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 56.25% pedal travel
+0x1A,TORQUECURVE_10,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 62.5% pedal travel
+0x1B,TORQUECURVE_11,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 68.75% pedal travel
+0x1C,TORQUECURVE_12,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 75% pedal travel
+0x1D,TORQUECURVE_13,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 81.25% pedal travel
+0x1E,TORQUECURVE_14,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 87.5% pedal travel
+0x1F,TORQUECURVE_15,int16_t,0.01,-10000,10000,%,Percentage of Max Torque at 93.75% pedal travel
+0x20,ACCELERATION_G,float,1,9.8,9.81,m/s^2,Acceleration due to gravity
+0x21,VEHICLE_MASS,float,1,200,300,kg,Mass of the vehicle with the driver
+0x22,TIRE_RADIUS,float,1,0.18,0.22,m,Radius of the tires
+0x23,FINAL_DRIVE_RATIO,float,1,2,4,,Final drive ratio
+0x24,MAX_SPEED_MS,float,1,35,60,,Fastest speed achived by the vehicle for the purposes of efficiency lookups
+0x25,SLIPRATIO_TARGET,float,1,0.05,0.15,,Target for the slip ratio
+0x26,MAX_ACCEL_X_Pos,float,1,5.88,15.696,m/s^2,Maximum X axis acceleration magnitude of the vehicle under acceleration
+0x27,MAX_ACCEL_X_Neg,float,1,9.8,15.696,m/s^2,Maximum X axis acceleration magnitude of the vehicle under braking
+0x28,MAX_ACCEL_Y,float,1,9.8,15.696,m/s^2,Maximum Y axis acceleration magnitude of the vehicle
+0x29,REGEN_START,float,1,0,50,m/s,Cuttoff speed for regen
+0x2A,REGEN_END,float,1,0,50,m/s,Speed at which regen is able to exist at maximum power
+0x2B,MAX_POWER,float,1,0,80000,W,Maximum power limit according to the VCU
+0x2C,TORQUE_PID_KP,float,1,0,10,,Proportional parameter for the slip ratio controller
+0x2D,TORQUE_PID_KI,float,1,0,10,,Integral parameter for the slip ratio controller
+0x2E,SLIP_CTRL_ENABLED,uint8_t,1,0,1,,Enable bit for slip ratio target controller
+0x2F,KW_LIMIT_ENABLED,uint8_t,1,0,1,,Enable bit for power limiting
+0x30,CM200_EFFICIENCY_0,float,1,0,1,,CM200 efficiency at 6.25% speed
+0x31,CM200_EFFICIENCY_1,float,1,0,1,,CM200 efficiency at 12.5% speed
+0x32,CM200_EFFICIENCY_2,float,1,0,1,,CM200 efficiency at 18.75% speed
+0x33,CM200_EFFICIENCY_3,float,1,0,1,,CM200 efficiency at 25% speed
+0x34,CM200_EFFICIENCY_4,float,1,0,1,,CM200 efficiency at 31.25% speed
+0x35,CM200_EFFICIENCY_5,float,1,0,1,,CM200 efficiency at 37.5% speed
+0x36,CM200_EFFICIENCY_6,float,1,0,1,,CM200 efficiency at 43.75% speed
+0x37,CM200_EFFICIENCY_7,float,1,0,1,,CM200 efficiency at 50% speed
+0x38,CM200_EFFICIENCY_8,float,1,0,1,,CM200 efficiency at 56.25% speed
+0x39,CM200_EFFICIENCY_9,float,1,0,1,,CM200 efficiency at 62.5% speed
+0x3A,CM200_EFFICIENCY_10,float,1,0,1,,CM200 efficiency at 68.75% speed
+0x3B,CM200_EFFICIENCY_11,float,1,0,1,,CM200 efficiency at 75% speed
+0x3C,CM200_EFFICIENCY_12,float,1,0,1,,CM200 efficiency at 81.25% speed
+0x3D,CM200_EFFICIENCY_13,float,1,0,1,,CM200 efficiency at 87.5% speed
+0x3E,CM200_EFFICIENCY_14,float,1,0,1,,CM200 efficiency at 93.75% speed
+0x3F,CM200_EFFICIENCY_15,float,1,0,1,,CM200 efficiency at 100% speed
