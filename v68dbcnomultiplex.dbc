@@ -336,8 +336,8 @@ BO_ 263 VCU_ModelState: 8 VCU
  SG_ VCU_Model_State_Placeholder : 0|64@1+ (1,0) [0|0] "" Vector__XXX
 
 BO_ 768 PD_Status: 7 PDB
- SG_ PD_LV_System_Voltage : 0|16@1- (0.1,0) [0|0] "voltage:V" Vector__XXX
- SG_ PD_LV_System_Current : 16|16@1- (0.1,0) [0|0] "current:C" Vector__XXX
+ SG_ PD_LV_System_Voltage : 0|16@1- (0.001,0) [0|0] "voltage:V" Vector__XXX
+ SG_ PD_LV_System_Current : 16|16@1- (0.001,0) [0|0] "current:C" Vector__XXX
  SG_ PD_Shutdown_Status : 32|8@1+ (1,0) [0|0] "" Vector__XXX
  SG_ PD_Charging_Status : 40|8@1+ (1,0) [0|0] "" Vector__XXX
  SG_ PD_Channel_Status : 48|8@1+ (1,0) [0|0] "" Vector__XXX
@@ -350,6 +350,10 @@ BO_ 769 PD_LowChannels: 8 PDB
 
 BO_ 771 PD_ControlOrWhatever: 8 PDB
  SG_ PD_IDK : 0|64@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 772 PD_PWM: 2 PDB
+ SG_ PD_Fan_Duty : 0|8@1+ (1,0) [0|100] "%" Vector__XXX
+ SG_ PD_Pump_Duty : 8|8@1+ (1,0) [0|100] "%" Vector__XXX
 
 BO_ 784 PD_Param_Reveal: 6 PDB
  SG_ PDB_Parameter_Reveal_Set_Value : 0|32@1+ (1,0) [0|0] "" Vector__XXX
@@ -389,6 +393,18 @@ BO_ 770 PD_HighChannels: 8 PDB
  SG_ PD_Current_Channel6 : 16|16@1- (0.001,0) [-32768|32767] "Amps" Vector__XXX
  SG_ PD_Current_Channel7 : 32|16@1- (0.001,0) [-32768|32767] "Amps" Vector__XXX
  SG_ PD_Current_Channel8 : 48|16@1- (0.001,0) [-32768|32767] "Amps" Vector__XXX
+
+BO_ 776 PD_ShutdownTap_Log: 8 PDB
+ SG_ PD_SDTap_Tick : 0|32@1+ (1,0) [0|4294967295] "ms" Vector__XXX
+ SG_ PD_SDTap_Changed : 32|8@1+ (1,0) [0|6] "" Vector__XXX
+ SG_ PD_SDTap_Active : 40|8@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_CP_EStop : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_BSPD : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_BOTS : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_R_EStop : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_LVBB : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_L_EStop : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PD_SDTap_Inertia_Sw : 54|1@1+ (1,0) [0|1] "" Vector__XXX
 
 BO_ 269 EM_MeasurementMessage: 8 EMeter
  SG_ Current : 0|32@1- (1,0) [0|0] "current:A" Vector__XXX
@@ -543,6 +559,17 @@ CM_ SG_ 209 DL_GPS_Latitude "latitude in q8.23";
 CM_ SG_ 209 DL_GPS_Longitude "longitude in q8.23";
 CM_ SG_ 261 VCU_Est_Vx "Estimated Vx in meters";
 CM_ SG_ 261 VCU_Est_Beta "IDK yet";
+CM_ BO_ 776 "Event driven, sent once per shutdown tap edge. Rising edge = tap opened (shutdown), falling edge = tap cleared.";
+CM_ SG_ 776 PD_SDTap_Tick "PDB FreeRTOS tick (ms since boot) when the edge was seen";
+CM_ SG_ 776 PD_SDTap_Changed "Which shutdown tap changed";
+CM_ SG_ 776 PD_SDTap_Active "1 = tap went into shutdown, 0 = tap cleared";
+CM_ SG_ 776 PD_SDTap_CP_EStop "State of this tap after the change, 1 = shutdown";
+CM_ SG_ 776 PD_SDTap_BSPD "State of this tap after the change, 1 = shutdown";
+CM_ SG_ 776 PD_SDTap_BOTS "State of this tap after the change, 1 = shutdown";
+CM_ SG_ 776 PD_SDTap_R_EStop "State of this tap after the change, 1 = shutdown";
+CM_ SG_ 776 PD_SDTap_LVBB "State of this tap after the change, 1 = shutdown";
+CM_ SG_ 776 PD_SDTap_L_EStop "State of this tap after the change, 1 = shutdown";
+CM_ SG_ 776 PD_SDTap_Inertia_Sw "State of this tap after the change, 1 = shutdown";
 BA_DEF_ BO_  "GenMsgCycleTime" INT 0 100000;
 BA_DEF_  "BusType" STRING ;
 BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
@@ -681,6 +708,10 @@ BA_ "VFrameFormat" BO_ 769 0;
 BA_ "CANFD_BRS" BO_ 769 0;
 BA_ "VFrameFormat" BO_ 771 0;
 BA_ "CANFD_BRS" BO_ 771 0;
+BA_ "VFrameFormat" BO_ 772 0;
+BA_ "CANFD_BRS" BO_ 772 0;
+BA_ "VFrameFormat" BO_ 776 0;
+BA_ "CANFD_BRS" BO_ 776 0;
 BA_ "VFrameFormat" BO_ 784 0;
 BA_ "CANFD_BRS" BO_ 784 0;
 BA_ "VFrameFormat" BO_ 785 0;
@@ -713,6 +744,15 @@ VAL_ 170 INV_VSM_State 0 "VSM Start State" 1 "Pre-Charge Init state" 2 "pre-char
 VAL_ 170 INV_Inverter_Discharge_State 0 "Disabled" 1 "Enabled" 2 "Speed Check" 3 "Active" 4 "Complete" 5 "Error" 6 "Override" 7 "Timeout" ;
 VAL_ 170 INV_Limit_Stall_Burst_Model 0 "Not Limiting" 1 "Limiting" ;
 VAL_ 170 INV_Burst_Model_Mode 0 "Stall" 1 "High Speed" ;
+VAL_ 776 PD_SDTap_Changed 0 "CP_EStop" 1 "BSPD" 2 "BOTS" 3 "R_EStop" 4 "LVBB" 5 "L_EStop" 6 "Inertia_Sw" ;
+VAL_ 776 PD_SDTap_Active 0 "Cleared" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_CP_EStop 0 "OK" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_BSPD 0 "OK" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_BOTS 0 "OK" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_R_EStop 0 "OK" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_LVBB 0 "OK" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_L_EStop 0 "OK" 1 "Shutdown" ;
+VAL_ 776 PD_SDTap_Inertia_Sw 0 "OK" 1 "Shutdown" ;
 SIG_VALTYPE_ 269 Current : 1;
 SIG_VALTYPE_ 269 Voltage : 1;
 SIG_VALTYPE_ 1037 EM_Total_Energy : 1;
